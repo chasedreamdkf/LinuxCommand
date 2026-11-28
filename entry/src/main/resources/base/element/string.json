@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Linux 命令搜索与离线文档"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Linux 命令搜索与离线文档"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Linux 命令"
+    }
+  ]
+}

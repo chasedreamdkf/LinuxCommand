@@ -1,0 +1,29 @@
+{
+  "name": "linux-command",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Linux 命令速查 HarmonyOS 应用",
+  "scripts": {
+    "cz": "cz",
+    "prepare": "husky"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-customizable"
+    },
+    "cz-customizable": {
+      "config": ".cz-config.cts"
+    }
+  },
+  "lint-staged": {
+    "*.{ets,ts,js,json,json5}": "git diff --check --cached --"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "commitizen": "^4.3.2",
+    "cz-customizable": "^7.5.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2"
+  }
+}
