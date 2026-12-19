@@ -16,11 +16,11 @@
 - `build-profile.json5` 被 `.gitignore` 忽略；克隆项目后从 `build-profile.json5.template` 复制过来，重新签名，保护隐私文件。
 
 ## 架构
-- 分层：`model/`（`CommandRepository` 读 rawfile 并缓存索引、详情和全文文本；`CommandModel` 定义数据结构）、`viewmodel/`（搜索/详情状态与过滤逻辑）、`pages/Index.ets`、`views/`（ArkUI 组件）、`utils/`（`MarkdownParser`、`PrefsStore`、`Toast`）。路由名和 rawfile 路径集中在 `common/Constants.ets`。
+- 分层：`model/`（`CommandRepository` 读 rawfile、提取标题/摘要并缓存索引、详情和全文文本；`CommandModel` 定义数据结构）、`viewmodel/`（搜索/详情状态与过滤逻辑）、`pages/Index.ets`、`views/`（ArkUI 组件）、`utils/`（`PrefsStore`、`Toast`）。路由名和 rawfile 路径集中在 `common/Constants.ets`。
 - 只有 `pages/Index.ets` 一个页面：详情页是同一文件内的 `NavDestination`（路由名 `CommandDetail`），不是独立页面文件；新增页面/路由需在 `Index.ets` 的 `PageMap` 注册。
 - 导航与布局：宽度断点由 `EntryAbility` 写入 AppStorage `currentWidthBreakpoint`；sm/xs 用 `Navigation` Stack + `pushPathByName`，md+ 用 Split + `replacePathByName`，宽屏首次进入会自动打开首个命令。收藏变更通过 AppStorage `favoriteVersion` 在详情与首页间同步。
 - 离线数据在 `entry/src/main/resources/rawfile/`：`commands-index.json`（`{"commands": [...]}`，列表只读此索引）和 `commands/*.md`（当前 615 篇）。增删命令必须同时更新索引和 Markdown 文件。
-- Markdown 为自研解析/渲染（`utils/MarkdownParser.ets` + `views/MarkdownRenderer.ets`），不依赖第三方库；支持标题、段落、列表、代码块、引用、表格，以及行内代码、加粗和 http(s) 链接。图片和相对路径链接暂未渲染；修改块结构需同步 `model/CommandModel.ets` 与渲染器。
+- Markdown 渲染使用第三方库 `@luvi/lv-markdown-in`（`oh-package.json5` 依赖，`views/MarkdownRenderer.ets` 封装 `Markdown` + `MarkdownController`）。样式、代码块/选区复制（`pasteboard`）与超链接拦截都在该封装内；库的 `setBlockSpacing()` 返回 `void`，不能放进链式调用。文档正文由 `CommandRepository` 去掉 Setext/ATX 标题和摘要后传入，标题兼容 `name\n===` 与 `# name`。
 - 收藏与最近浏览（最多 20 条）由 `utils/PrefsStore.ets` 通过 `@kit.ArkData` preferences 持久化；`init()` 幂等且读写内部会等待 ready，调用方无需先 await。全文搜索在首次开启时才一次性加载全部文档构建内存索引。
 
 ## ArkTS/ArkUI 约定

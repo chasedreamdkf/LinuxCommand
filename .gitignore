@@ -14,3 +14,4 @@ build-profile.json5
 oh-package-lock.json5
 
 .sign/
+.cache/

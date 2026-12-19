@@ -1,4 +1,3 @@
-import { MarkdownBlock } from '../model/CommandModel';
 import { MarkdownRenderer } from './MarkdownRenderer';
 
 /**
@@ -8,7 +7,7 @@ import { MarkdownRenderer } from './MarkdownRenderer';
 export struct CommandDetailView {
   @Prop commandName: string = '';
   @Prop description: string = '';
-  @Prop blocks: MarkdownBlock[] = [];
+  @Prop markdown: string = '';
   @Prop isFavorite: boolean = false;
   onFavoriteToggle: (command: string) => void = (command: string): void => {};
 
@@ -49,7 +48,7 @@ export struct CommandDetailView {
             .borderRadius(10)
         }
 
-        MarkdownRenderer({ blocks: this.blocks })
+        MarkdownRenderer({ markdown: this.markdown })
       }
       .width('100%')
       .padding({ left: 16, right: 16, top: 16, bottom: 24 })

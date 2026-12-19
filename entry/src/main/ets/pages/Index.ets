@@ -1,7 +1,7 @@
 import { common } from '@kit.AbilityKit';
 
 import { APP_SUBTITLE, APP_TITLE, COMMAND_DETAIL_ROUTE } from '../common/Constants';
-import { CommandInfo, MarkdownBlock } from '../model/CommandModel';
+import { CommandInfo } from '../model/CommandModel';
 import { CommandRepository } from '../model/CommandRepository';
 import { CommandDetailViewModel } from '../viewmodel/CommandDetailViewModel';
 import { CommandListViewModel } from '../viewmodel/CommandListViewModel';
@@ -303,7 +303,7 @@ struct CommandDetailDestination {
   @StorageLink('favoriteVersion') favoriteVersion: number = 0;
   @State commandName: string = '';
   @State description: string = '';
-  @State blocks: MarkdownBlock[] = [];
+  @State markdown: string = '';
   @State isFavorite: boolean = false;
   @State isLoading: boolean = true;
   @State errorMessage: string = '';
@@ -342,7 +342,7 @@ struct CommandDetailDestination {
     this.errorMessage = viewModel.errorMessage;
     if (command !== null) {
       this.description = command.description;
-      this.blocks = command.blocks;
+      this.markdown = command.markdown;
     }
   }
 
@@ -383,7 +383,7 @@ struct CommandDetailDestination {
         CommandDetailView({
           commandName: this.commandName,
           description: this.description,
-          blocks: this.blocks,
+          markdown: this.markdown,
           isFavorite: this.isFavorite,
           onFavoriteToggle: (command: string): void => {
             this.handleFavoriteToggle();
